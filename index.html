@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fruit & Vegetable Recognition</title>
+</head>
+<body>
+
+    <h1>Fruit & Vegetable Recognition</h1>
+
+    <form action="/predict" method="POST"  enctype="multipart/form-data">
+
+        <input type="file" name="image" required>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if uploaded_image %}
+        <h3>Uploaded Image</h3>
+        <img src="{{ uploaded_image }}" width="300">
+    {% endif %}
+
+    {% if prediction %}
+        <h2>Prediction: {{ prediction }}</h2>
+    {% endif %}
+
+</body>
+</html>
